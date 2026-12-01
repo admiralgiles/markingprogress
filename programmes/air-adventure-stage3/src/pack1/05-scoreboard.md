@@ -1,6 +1,6 @@
 # Pack 1: Master scoreboard and patrol leaderboard
 
-Print the master scoreboard on A3 if you can. Write each score in the box as soon as the marker has checked the sheet.
+Print the master scoreboard on A4 landscape, or A3 if you have it. Write each score in the box as soon as the marker has checked the sheet.
 
 ---
 

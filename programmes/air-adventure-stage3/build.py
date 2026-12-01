@@ -157,17 +157,17 @@ def build_document(rel, pack, base, names, work):
 
 
 def build_a3_aircraft(work):
-    """The Station 3 aircraft diagram, printed on A3 landscape."""
+    """The Station 3 aircraft diagram, printed on A4 landscape (fits any normal printer)."""
     svg = os.path.join(HERE, "diagrams", "aircraft-components.svg")
     page = os.path.join(work, "a3-aircraft.html")
     with open(page, "w", encoding="utf-8") as fh:
         fh.write("<!doctype html><html><head><meta charset='utf-8'><style>"
-                 "@page { size: A3 landscape; margin: 10mm; } body { margin: 0; }"
-                 "img { width: 400mm; height: auto; display: block; }"
+                 "@page { size: A4 landscape; margin: 6mm; } body { margin: 0; }"
+                 "img { height: 196mm; width: auto; display: block; margin: 0 auto; }"
                  f"</style></head><body><img src='file://{svg}'></body></html>")
     out_dir = os.path.join(OUT, "pack2")
     os.makedirs(out_dir, exist_ok=True)
-    write_pdf(page, os.path.join(out_dir, "station-03-a3-aircraft-diagram.pdf"))
+    write_pdf(page, os.path.join(out_dir, "station-03-aircraft-diagram.pdf"))
     print("built pack2 station-03-a3-aircraft-diagram")
 
 

@@ -1,6 +1,6 @@
 # Station 3: Aircraft Investigators
 
-**Pack 2, Scout materials.** The A3 aircraft diagram is on the table. The numbers point to parts of the aeroplane. Each Scout answers their own sheet.
+**Pack 2, Scout materials.** The aircraft diagram is on the table. The numbers point to parts of the aeroplane. Each Scout answers their own sheet.
 
 ---
 
@@ -9,15 +9,15 @@
 ### What to do
 
 1. Each Scout takes one sheet. The sheet shows a number: **Scout 1, 2, 3 or 4**.
-2. Work on your own for **5 minutes**. Use the A3 aircraft diagram on the table to help you. It is printed separately, at A3 (see the print list in Pack 1, file 02).
+2. Work on your own for **5 minutes**. Use the A3 aircraft diagram on the table to help you. It is printed separately, on A4 landscape (see the print list in Pack 1, file 02).
 3. Then the team talks for **5 minutes**. Fill in the team answer sheet together.
 
 ### Which numbers belong to which Scout
 
 | Scout | Sheet | Diagram | What you answer |
 |---|---|---|---|
-| Scout 1 | Aircraft components | A3 aircraft diagram, arrows 1, 3, 5 and 7 | Name each part |
-| Scout 2 | Controls and functions | A3 aircraft diagram, arrows 8, 9, 10 and 11 | Name each control and say what it does |
+| Scout 1 | Aircraft components | Aircraft diagram, arrows 1, 3, 5 and 7 | Name each part |
+| Scout 2 | Controls and functions | Aircraft diagram, arrows 8, 9, 10 and 11 | Name each control and say what it does |
 | Scout 3 | Forces | Forces diagram (A4 sheet on your sheet) | Name each force |
 | Scout 4 | Safety | No diagram | Name each hazard and write a safety rule |
 
@@ -34,7 +34,7 @@
 
 **Name:** ____________________ **Patrol:** ____________________ **Team:** ______
 
-Look at the **A3 diagram**. Each number is an arrow pointing to one part of the aeroplane. Write the name of the part next to each number.
+Look at the **aircraft diagram**. Each number is an arrow pointing to one part of the aeroplane. Write the name of the part next to each number.
 
 **1 point for each correct name. Total: 4 points.**
 
@@ -55,7 +55,7 @@ Look at the **A3 diagram**. Each number is an arrow pointing to one part of the 
 
 **Name:** ____________________ **Patrol:** ____________________ **Team:** ______
 
-Look at the **A3 diagram**. Arrows **8, 9, 10 and 11** point to the control surfaces. For each one:
+Look at the **aircraft diagram**. Arrows **8, 9, 10 and 11** point to the control surfaces. For each one:
 
 - write the **name** of the control surface
 - write **what it does** to the aeroplane
@@ -116,11 +116,11 @@ There is no picture for this sheet. Read each hazard. For each one, write:
 
 ---
 
-## A3 aircraft diagram (on the table)
+## Aircraft diagram (on the table)
 
-This is the picture for Scouts 1 and 2. It is printed at A3, from `station-03-a3-aircraft-diagram.pdf`. The copy below is for reference only.
+This is the picture for Scouts 1 and 2. It is printed on A4 landscape, from `station-03-aircraft-diagram.pdf`. The copy below is for reference only.
 
-![A3 aircraft diagram: numbers 1 to 11 point to parts of an unlabelled aeroplane](../../diagrams/aircraft-components.svg)
+![Aircraft diagram: numbers 1 to 11 point to parts of an unlabelled aeroplane](../../diagrams/aircraft-components.svg)
 
 ## Forces diagram
 

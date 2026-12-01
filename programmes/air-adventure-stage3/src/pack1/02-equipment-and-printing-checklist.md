@@ -44,7 +44,7 @@ Use the file names shown. Each file is in `output/` after the build.
 | Station signs (tabletop tent, 6 pages) | pack2/station-signs.pdf | 1 set (one page per sign) | A4 landscape, single-sided | Colour | Yes | Scouts |
 | Station 1 instruction card and sheets | pack2/station-01-nato-codebreakers.pdf | Card: 6 (one per station, reused). Individual Sheets 1 to 4: 6 of each. Team sheet: 6. | A4 | Card: colour. Sheets: B&W | Card yes. Sheets no. | Scouts |
 | Station 2 instruction card, message cards and sheets | pack2/station-02-air-traffic-control.pdf | Card: 6. Message cards A1 to A3 and B1 to B3: 6 sets. Recording sheets: 12 (2 per team). Team sheet: 6. | A4 | Message cards: colour. Other pages: B&W | Card and cards yes. Sheets no. | Scouts |
-| Station 3 aircraft diagram (A3) | pack2/station-03-a3-aircraft-diagram.pdf | 6 (plus 1 spare) | A3 landscape | Colour recommended | Yes, laminate if possible | Scouts |
+| Station 3 aircraft diagram | pack2/station-03-aircraft-diagram.pdf | 6 (plus 1 spare) | A4 landscape | Colour recommended | Yes, laminate if possible | Scouts |
 | Station 3 instruction card, individual sheets and team sheet | pack2/station-03-aircraft-investigators.pdf (pages 1 to 3 for the card, 4 to 7 for the sheets) | Card: 6. Individual sheets: 6 of each. Team sheet: 6. Forces diagram (page 8): 6, A4. | A4 | B&W | Card yes. Sheets no. | Scouts |
 | Station 4 instruction card, individual sheets and team sheet | pack2/station-04-airport-operations.pdf | Card: 6. Individual sheets: 6 of each. Team sheet: 6. Picture sheet (plan, hazards, signs): 6, colour. | A4 | Picture sheet: colour. Other pages: B&W | Card yes. Sheets no. | Scouts |
 | Station 5 team answer sheet | pack2/station-05-quiz-answer-sheet.pdf | 6 | A4 | B&W | No | Scouts, handed in |
@@ -64,7 +64,7 @@ Use the file names shown. Each file is in `output/` after the build.
 
 - Individual Scout sheets: Stations 1, 3 and 4 each have four different sheets (one per Scout). Print 6 of each, so 24 per station. That is 72 individual sheets in total.
 - Team answer sheets: Stations 1, 3, 4 and 5 each need 6 (one per team), so 24 in total. Station 2 has its own recording sheets (12 in total).
-- A3 aircraft diagrams: 6, plus 1 spare for Station 3.
+- Station 3 aircraft diagrams: 6, plus 1 spare. They print on A4 landscape.
 - A4 paper for aeroplanes: 100 sheets. Do not print on this paper.
 
 ### Printing notes
@@ -72,7 +72,7 @@ Use the file names shown. Each file is in `output/` after the build.
 - Print all the sheets at 100 percent scale. Do not use "fit to page".
 - Print station signs single-sided. They are folded after printing. See Pack 2, file 00 for folding.
 - Print the message cards in colour so the Scouts can see the difference between Pair A and Pair B.
-- Check the A3 diagrams print with no clipping. Each has a 10 mm border. If the printer cuts the border, print at A3 on a printer that handles A3 paper.
+- Check the aircraft diagram prints with no clipping. It should fill the page with a thin margin. If the edges are cut off, set the print scale to 100 percent and turn off "fit to page".
 - Print one spare of every Scout sheet. Keep them in the Scouter folder.
 
 ---
