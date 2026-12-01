@@ -1,199 +1,162 @@
-"""Builds the Air Adventure Skills Stage 3 pack into output/.
+"""Builds the Air Adventure Skills Stage 3 master pack.
 
-Requirements (all already present on the build machine):
-  - pandoc (Markdown to HTML and to Word)
-  - google-chrome or chromium (HTML to PDF, and SVG to PNG for Word)
+Output (in output/):
+  Air-Adventure-Stage3-Pack.pdf   print-ready, 22 pages
+  Air-Adventure-Stage3-Pack.docx  editable Word version of the same content
 
 Run from this folder:  python3 build.py
-Output:  output/<pack>/<name>.pdf and .docx for each Markdown source.
-         The table-tent signs are PDF only (see src/pack2/station-signs.html).
+Needs pandoc and Google Chrome (or Chromium).
+Patrol names come from config/patrol-names.txt.
 """
-import html
 import os
 import re
 import shutil
 import subprocess
-import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "src")
+SRC = os.path.join(HERE, "src", "pack.html")
 OUT = os.path.join(HERE, "output")
 CHROME = shutil.which("google-chrome") or shutil.which("chromium") or "/usr/bin/google-chrome"
+PDF_NAME = "Air-Adventure-Stage3-Pack.pdf"
+DOCX_NAME = "Air-Adventure-Stage3-Pack.docx"
 
-# (source file relative to src/, output pack folder, output base name)
-DOCUMENTS = [
-    ("pack1/01-programme-overview-and-briefing.md", "pack1", "01-programme-overview-and-briefing"),
-    ("pack1/02-equipment-and-printing-checklist.md", "pack1", "02-equipment-and-printing-checklist"),
-    ("pack1/03-staffing-and-responsibilities.md", "pack1", "03-staffing-and-responsibilities"),
-    ("pack1/04-master-rotation-schedule.md", "pack1", "04-master-rotation-schedule"),
-    ("pack1/05-scoreboard.md", "pack1", "05-scoreboard"),
-    ("pack1/06-competency-mapping.md", "pack1", "06-competency-mapping"),
-    ("pack2/01-station-1-nato-codebreakers.md", "pack2", "station-01-nato-codebreakers"),
-    ("pack2/02-station-2-air-traffic-control.md", "pack2", "station-02-air-traffic-control"),
-    ("pack2/03-station-3-aircraft-investigators.md", "pack2", "station-03-aircraft-investigators"),
-    ("pack2/04-station-4-airport-operations.md", "pack2", "station-04-airport-operations"),
-    ("pack2/05-station-5-quiz-answer-sheet.md", "pack2", "station-05-quiz-answer-sheet"),
-    ("pack2/06-station-6-flight-challenge.md", "pack2", "station-06-flight-challenge"),
-    ("pack2/team-rotation-cards.md", "pack2", "team-rotation-cards"),
-    ("pack3/marking-guides.md", "pack3", "marking-guides"),
-    ("pack3/quizmaster-booklet.md", "pack3", "quizmaster-booklet"),
-    ("pack3/quiz-answer-key.md", "pack3", "quiz-answer-key"),
-    ("pack3/flight-scoring-sheet.md", "pack3", "flight-scoring-sheet"),
+# Station signs (pages 3 to 8). Each sign is one A4 landscape page with two faces.
+# The top face is printed upside down on purpose, so both faces read upright once folded.
+SIGNS = [
+    (1, "NATO Codebreakers", "Work alone for 5 minutes. Then fill in the team box.", "abc"),
+    (2, "Air Traffic Control", "Two radios. Keep your voice low.", "radio"),
+    (3, "Aircraft Investigators", "Your own section first. Then the team.", "plane"),
+    (4, "Airport Operations", "Your own section first. Then the team.", "runway"),
+    (5, "Aviation Knowledge Challenge", "Listen. Discuss. Tick one box.", "quiz"),
+    (6, "Flight Challenge", "One aeroplane in the air at a time.", "paper"),
 ]
 
-CSS = """
-@page { size: A4; margin: 12mm 14mm 12mm 14mm; }
-* { box-sizing: border-box; }
-body { font-family: Arial, Verdana, sans-serif; font-size: 14pt; line-height: 1.4;
-       color: #000; background: #fff; margin: 0; }
-h1 { font-size: 24pt; margin: 0 0 6mm 0; }
-h2 { font-size: 18pt; margin: 4mm 0 3mm 0; break-before: page; }
-h2.first { break-before: auto; }
-h3 { font-size: 16pt; margin: 6mm 0 3mm 0; }
-p, li { margin: 0 0 3mm 0; }
-table { border-collapse: collapse; width: 100%; margin: 3mm 0 5mm 0; font-size: 13pt; }
-th, td { border: 1.2px solid #000; padding: 2mm 2mm; text-align: left; vertical-align: top; }
-th { background: #e8eef6; }
-blockquote { border-left: 3px solid #888; margin: 3mm 0; padding: 1mm 4mm; color: #111; }
-hr { border: none; border-top: 1px dashed #888; margin: 6mm 0; }
-img { max-width: 100%; height: auto; display: block; margin: 4mm auto; }
-code, pre { font-family: "Courier New", monospace; font-size: 12pt; }
+ICONS = {
+    "abc": '<path d="M10,20 H110 V80 H50 L30,102 L34,80 H10 Z" fill="#fff" stroke="#000" stroke-width="4"/>'
+           '<text x="60" y="58" font-size="26" font-weight="bold" text-anchor="middle" font-family="Arial">A B C</text>',
+    "radio": '<rect x="38" y="30" width="44" height="78" rx="8" fill="#fff" stroke="#000" stroke-width="4"/>'
+             '<line x1="60" y1="30" x2="60" y2="8" stroke="#000" stroke-width="4"/>'
+             '<path d="M22,40 Q12,60 22,80 M98,40 Q108,60 98,80" fill="none" stroke="#000" stroke-width="4"/>'
+             '<rect x="46" y="44" width="28" height="12" fill="#000"/>',
+    "plane": '<ellipse cx="60" cy="60" rx="46" ry="12" fill="#fff" stroke="#000" stroke-width="4"/>'
+             '<polygon points="50,58 70,58 40,32 30,32" fill="#fff" stroke="#000" stroke-width="3"/>'
+             '<polygon points="26,58 36,58 22,46 16,46" fill="#fff" stroke="#000" stroke-width="3"/>',
+    "runway": '<rect x="6" y="36" width="108" height="48" fill="#4d4d4d"/>'
+              '<line x1="10" y1="60" x2="110" y2="60" stroke="#fff" stroke-width="4" stroke-dasharray="10,8"/>',
+    "quiz": '<circle cx="60" cy="60" r="50" fill="#fff" stroke="#000" stroke-width="4"/>'
+            '<text x="60" y="84" font-size="80" font-weight="bold" text-anchor="middle" font-family="Arial">?</text>',
+    "paper": '<polygon points="8,60 112,14 80,60 112,106" fill="#fff" stroke="#000" stroke-width="4" stroke-linejoin="round"/>'
+             '<line x1="8" y1="60" x2="80" y2="60" stroke="#000" stroke-width="4"/>',
+}
+
+SIGN_CSS = """
+.half { position: absolute; left: 0; width: 297mm; height: 105mm; display: flex; align-items: center;
+        justify-content: space-between; padding: 0 20mm; font-family: Arial, Verdana, sans-serif; }
+.half.top { top: 0; transform: rotate(180deg); }
+.half.bottom { top: 105mm; }
+.fold { position: absolute; left: 0; top: 105mm; width: 297mm; border-top: 0.25mm dashed #aaa; }
+.sgn-num { font-size: 110pt; font-weight: bold; line-height: 1; min-width: 50mm; text-align: center; }
+.sgn-name { font-size: 40pt; font-weight: bold; line-height: 1.1; flex: 1; padding: 0 8mm; }
+.sgn-inst { font-size: 16pt; font-weight: normal; margin-top: 4mm; line-height: 1.3; }
+.sgn-icon { width: 58mm; height: 58mm; flex: 0 0 58mm; }
 """
 
 
-def replace_tokens(text, names):
-    for key, value in names.items():
-        text = text.replace("{{" + key + "}}", value)
-    return text
+def sign_face(n, name, inst, icon, top):
+    svg = ('<svg viewBox="0 0 120 120" width="100%" height="100%">' + ICONS[icon] + '</svg>')
+    body = (f'<div class="sgn-icon">{svg}</div>'
+            f'<div class="sgn-name">{name}<div class="sgn-inst">{inst}</div></div>'
+            f'<div class="sgn-num">{n}</div>')
+    if top:
+        return f'<div class="half top">{body}</div>'
+    return f'<div class="half bottom"><div class="sgn-num">{n}</div><div class="sgn-name">{name}<div class="sgn-inst">{inst}</div></div><div class="sgn-icon">{svg}</div></div>'
+
+
+def signs_html():
+    out = []
+    for n, name, inst, icon in SIGNS:
+        out.append('<section class="page land">'
+                   '<div class="hdr" style="position:absolute;top:0;left:0;width:100%"></div>'
+                   + sign_face(n, name, inst, icon, top=True)
+                   + '<div class="fold"></div>'
+                   + sign_face(n, name, inst, icon, top=False)
+                   + '</section>')
+    return '\n'.join(out)
+
+
+def signs_docx_text():
+    lines = []
+    for n, name, inst, _ in SIGNS:
+        lines.append(f'<h2>Station {n} sign: {name}</h2><p>{inst}</p>')
+    return '\n'.join(lines)
 
 
 def load_names():
     names = {}
-    path = os.path.join(HERE, "config", "patrol-names.txt")
-    with open(path, encoding="utf-8") as fh:
+    with open(os.path.join(HERE, "config", "patrol-names.txt"), encoding="utf-8") as fh:
         for line in fh:
             line = line.strip()
-            if not line or line.startswith("#") or "=" not in line:
-                continue
-            key, value = line.split("=", 1)
-            names[key.strip()] = value.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                names[k.strip()] = v.strip()
     return names
 
 
-def svg_size(path):
-    with open(path, encoding="utf-8") as fh:
-        m = re.search(r'viewBox="0 0 (\d+) (\d+)"', fh.read(2000))
-    return (int(m.group(1)), int(m.group(2))) if m else (1200, 850)
-
-
-def to_png(svg_path, workdir):
-    """Rasterises an SVG with Chrome so Word can show it."""
-    name = os.path.splitext(os.path.basename(svg_path))[0] + ".png"
-    png = os.path.join(workdir, name)
-    w, h = svg_size(svg_path)
-    page = os.path.join(workdir, name + ".html")
+def svg_to_png(svg_path, work):
+    """Rasterises a diagram with Chrome so Word can show it."""
+    m = re.search(r'viewBox="0 0 (\d+) (\d+)"', open(svg_path, encoding="utf-8").read(2000))
+    w, h = (int(m.group(1)), int(m.group(2))) if m else (1200, 850)
+    name = os.path.basename(svg_path).replace(".svg", ".png")
+    png = os.path.join(work, name)
+    page = os.path.join(work, name + ".html")
     with open(page, "w", encoding="utf-8") as fh:
         fh.write(f"<html><body style='margin:0'><img src='file://{svg_path}' width='{w}' height='{h}'></body></html>")
     subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", f"--window-size={w},{h}",
                     f"--screenshot={png}", "file://" + page],
-                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120, check=False)
-    return png if os.path.exists(png) else None
-
-
-def pandoc_html(md_text, base_dir):
-    """Markdown to an HTML body fragment. Image paths are made absolute."""
-    proc = subprocess.run(["pandoc", "-f", "markdown", "-t", "html5", "--wrap=none"],
-                          input=md_text.encode("utf-8"), capture_output=True, check=True)
-    body = proc.stdout.decode("utf-8")
-    body = re.sub(r'<hr\s*/?>', '', body)  # horizontal rules cause blank pages when they fall at a page end
-    body = re.sub(r'<img src="([^"]+)"',
-                  lambda m: f'<img src="file://{os.path.normpath(os.path.join(base_dir, m.group(1)))}"',
-                  body)
-    # the first h2 needs no leading page break
-    body = body.replace("<h2", '<h2 class="first"', 1) if body.count("<h2") == 1 else body
-    return body
-
-
-def write_pdf(html_path, pdf_path):
-    subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",
-                    f"--print-to-pdf={pdf_path}", "file://" + html_path],
-                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=240, check=True)
-
-
-def svg_to_png_markdown(md, base_dir, work):
-    """Replaces each ![alt](file.svg) with a PNG rendered by Chrome, for the Word version."""
-    def repl(m):
-        alt, path = m.group(1), m.group(2)
-        png = to_png(os.path.normpath(os.path.join(base_dir, path)), work)
-        return f"![{alt}]({png})" if png else m.group(0)
-    return re.sub(r"!\[([^\]]*)\]\(([^)]+\.svg)\)", repl, md)
-
-
-def build_document(rel, pack, base, names, work):
-    src_path = os.path.join(SRC, rel)
-    base_dir = os.path.dirname(src_path)
-    with open(src_path, encoding="utf-8") as fh:
-        md = replace_tokens(fh.read(), names)
-    out_dir = os.path.join(OUT, pack)
-    os.makedirs(out_dir, exist_ok=True)
-
-    # PDF: Markdown to HTML to Chrome
-    body = pandoc_html(md, base_dir)
-    doc = (f"<!doctype html><html lang='en-IE'><head><meta charset='utf-8'>"
-           f"<title>{html.escape(base)}</title><style>{CSS}</style></head><body>{body}</body></html>")
-    html_path = os.path.join(work, base + ".html")
-    with open(html_path, "w", encoding="utf-8") as fh:
-        fh.write(doc)
-    write_pdf(html_path, os.path.join(out_dir, base + ".pdf"))
-
-    # DOCX: Word does not reliably show SVG here, so each SVG is rasterised to PNG first
-    md_docx = svg_to_png_markdown(md, base_dir, work)
-    md_path = os.path.join(work, base + ".md")
-    with open(md_path, "w", encoding="utf-8") as fh:
-        fh.write(md_docx)
-    subprocess.run(["pandoc", md_path, "-o", os.path.join(out_dir, base + ".docx"),
-                    "--resource-path", work], check=True)
-    print("built", pack, base)
-
-
-def build_a3_aircraft(work):
-    """The Station 3 aircraft diagram, printed on A4 landscape (fits any normal printer)."""
-    svg = os.path.join(HERE, "diagrams", "aircraft-components.svg")
-    page = os.path.join(work, "a3-aircraft.html")
-    with open(page, "w", encoding="utf-8") as fh:
-        fh.write("<!doctype html><html><head><meta charset='utf-8'><style>"
-                 "@page { size: A4 landscape; margin: 6mm; } body { margin: 0; }"
-                 "img { height: 196mm; width: auto; display: block; margin: 0 auto; }"
-                 f"</style></head><body><img src='file://{svg}'></body></html>")
-    out_dir = os.path.join(OUT, "pack2")
-    os.makedirs(out_dir, exist_ok=True)
-    write_pdf(page, os.path.join(out_dir, "station-03-aircraft-diagram.pdf"))
-    print("built pack2 station-03-a3-aircraft-diagram")
-
-
-def build_tent_signs(names, work):
-    """Table-tent station signs: a single PDF from the HTML file."""
-    src_path = os.path.join(SRC, "pack2", "station-signs.html")
-    out_dir = os.path.join(OUT, "pack2")
-    os.makedirs(out_dir, exist_ok=True)
-    write_pdf(src_path, os.path.join(out_dir, "station-signs.pdf"))
-    print("built pack2 station-signs")
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
+    return png
 
 
 def main():
-    names = load_names()
     os.makedirs(OUT, exist_ok=True)
+    names = load_names()
+    with open(SRC, encoding="utf-8") as fh:
+        html = fh.read()
+    for k, v in names.items():
+        html = html.replace("{{" + k + "}}", v)
+    html = html.replace("../diagrams/", "file://" + os.path.join(HERE, "diagrams") + "/")
+    html = html.replace("<!--SIGNS-->", signs_html())
+    html = html.replace("</style>", SIGN_CSS + "</style>", 1)
+
     work = tempfile.mkdtemp(prefix="airpack-")
     try:
-        build_tent_signs(names, work)
-        build_a3_aircraft(work)
-        for rel, pack, base in DOCUMENTS:
-            build_document(rel, pack, base, names, work)
+        # PDF, straight from the HTML in Chrome
+        pdf_html = os.path.join(work, "pack-print.html")
+        with open(pdf_html, "w", encoding="utf-8") as fh:
+            fh.write(html)
+        pdf_path = os.path.join(OUT, PDF_NAME)
+        subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",
+                        f"--print-to-pdf={pdf_path}", "file://" + pdf_html],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300, check=True)
+        print("built", PDF_NAME)
+
+        # DOCX: diagrams as PNG, signs as plain text (a folding sign does not survive Word)
+        docx_html = re.sub(r'<section class="page land">.*?</section>\s*(?=<section|<!-- )', '', html, flags=re.S)
+        docx_html = docx_html.replace("<body>", "<body>" + signs_docx_text(), 1)
+        def swap(m):
+            svg = os.path.normpath(os.path.join(HERE, "diagrams", os.path.basename(m.group(1))))
+            return f'src="{svg_to_png(svg, work)}"'
+        docx_html = re.sub(r'src="\.\./diagrams/([^"]+\.svg)"', lambda m: swap(m), docx_html)
+        docx_in = os.path.join(work, "pack-word.html")
+        with open(docx_in, "w", encoding="utf-8") as fh:
+            fh.write(docx_html)
+        subprocess.run(["pandoc", docx_in, "-f", "html", "-t", "docx", "-o", os.path.join(OUT, DOCX_NAME)],
+                       check=True)
+        print("built", DOCX_NAME)
     finally:
         shutil.rmtree(work, ignore_errors=True)
-    print("done. Output is in", OUT)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

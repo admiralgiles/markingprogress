@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<title>Air Adventure Skills Stage 3 Challenge</title>
+<style>
+@page port { size: A4 portrait; margin: 0; }
+@page land { size: A4 landscape; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; color: #000; }
+body { font-family: Arial, Verdana, sans-serif; }
+
+.page { page: port; width: 210mm; height: 297mm; padding: 12mm 14mm 12mm 14mm;
+        position: relative; overflow: hidden; break-after: page; page-break-after: always; }
+.page.land { page: land; width: 297mm; height: 210mm; padding: 10mm; }
+.page:last-child { break-after: auto; page-break-after: auto; }
+
+/* Scout-facing text is 14pt or larger. Scouter pages are 10pt, which is fine for adults. */
+.scout { font-size: 14pt; line-height: 1.45; }
+.scouter { font-size: 9pt; line-height: 1.22; }
+
+.tag { font-size: 9pt; font-weight: bold; border: 1px solid #000; padding: 1mm 2mm; display: inline-block; }
+.pg { position: absolute; bottom: 5mm; right: 14mm; font-size: 9pt; }
+h1 { font-size: 19pt; margin: 2mm 0 1mm 0; }
+h2 { font-size: 14.5pt; margin: 3mm 0 1.5mm 0; border-bottom: 1.5px solid #000; padding-bottom: 0.8mm; }
+.scouter h1 { font-size: 14pt; margin: 2mm 0 1mm 0; }
+.scouter h2 { font-size: 10.5pt; margin: 2.2mm 0 0.8mm 0; }
+h3 { font-size: 14pt; margin: 3mm 0 1mm 0; }
+.scouter h3 { font-size: 10.5pt; margin: 2mm 0 1mm 0; }
+p { margin: 1.5mm 0; }
+ul, ol { margin: 1mm 0 1mm 5mm; padding: 0; }
+li { margin: 0 0 1mm 0; }
+
+table { border-collapse: collapse; width: 100%; margin: 1.5mm 0; }
+th, td { border: 1.2px solid #000; padding: 1.2mm 1.6mm; text-align: left; vertical-align: top; }
+th { background: #eef2f7; font-weight: bold; }
+.scout table td, .scout table th { padding: 1.5mm 2.2mm; }
+.scouter table td, .scouter table th { padding: 0.5mm 1mm; }
+
+.ans { display: inline-block; border-bottom: 1.5px solid #000; width: 100%; height: 7mm; }
+.box { display: inline-block; width: 6mm; height: 6mm; border: 1.5px solid #000; vertical-align: middle; }
+.cut { border-top: 1.5px dashed #000; margin: 2mm 0; text-align: center; font-size: 10pt; padding-top: 1mm; }
+.note { font-size: 12pt; border: 1.5px solid #000; padding: 2mm 3mm; margin: 2mm 0; }
+.small { font-size: 11pt; }
+.hdr { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #000; padding-bottom: 1.5mm; margin-bottom: 2mm; }
+.two { display: flex; gap: 6mm; }
+.two > div { flex: 1; }
+.center { text-align: center; }
+.wide td:first-child { width: 14%; }
+.s1t td, .s1t th { padding: 0.5mm 2mm; font-size: 14pt; line-height: 1.25; }
+.s1 h1 { font-size: 17pt; margin: 1mm 0; }
+.s1 p { margin: 1mm 0; }
+.s1 h2 { margin: 2mm 0 1mm 0; font-size: 14pt; }
+.s1t tr.sh td { background: #eef2f7; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1: SCOUTER ============ -->
+<section class="page scouter">
+  <div class="hdr">
+    <div><span class="tag">SCOUTER ONLY. Do not hand out.</span></div>
+    <div><b>Page 1 of 2: programme and briefing</b></div>
+  </div>
+  <h1>Air Adventure Skills Stage 3 Challenge</h1>
+  <p><b>142nd Dublin (Esker) Scout Group.</b> Three patrols, six teams, six stations, about 75 minutes.</p>
+
+  <h2>How the evening works</h2>
+  <ul>
+    <li>Each patrol has two teams of about four Scouts. There are six teams in all.</li>
+    <li>Six stations run at the same time. One team is at each station. Each round is 10 minutes.</li>
+    <li>At each changeover, every team moves one station clockwise. Station 6 is followed by Station 1.</li>
+    <li>Every team visits every station once. Each station is worth 20 points. A team can score 120. A patrol can score 240 (its two teams added together).</li>
+  </ul>
+  <p><b>Hall set-up.</b> Number the stations 1 to 6 clockwise, starting nearest the door. Stations 1, 3, 4, 5 and 6 each have a table. Station 2 has no table: its two pairs sit on chairs at opposite ends. Station 6 runs along a wall. The marking table sits near the door, away from the stations. Put the rotation board (page 2) on the wall where every team can see it.</p>
+
+  <h2>Timetable (75 minutes)</h2>
+  <table>
+    <tr><th style="width:28%">Time</th><th>What happens</th></tr>
+    <tr><td>0:00 to 0:05</td><td>Briefing (read aloud below)</td></tr>
+    <tr><td>0:05 to 0:15, 0:16 to 0:26, 0:27 to 0:37, 0:38 to 0:48, 0:49 to 0:59, 1:00 to 1:10</td><td>Rounds 1 to 6, 10 minutes each</td></tr>
+    <tr><td>0:15, 0:26, 0:37, 0:48, 0:59</td><td>One-minute changeovers: sheets handed in, teams walk clockwise</td></tr>
+    <tr><td>1:10 to 1:15</td><td>Results and feedback</td></tr>
+  </table>
+
+  <h2>Opening briefing (read aloud)</h2>
+  <p>"Good evening everyone. This is the Air Adventure Skills Stage 3 challenge. There are three patrols and six teams. Find your team on the rotation board by the door, then go to the station shown for round one. Every station takes ten minutes. When the timekeeper says changeover, hand your sheet to the Scouter at your station and walk clockwise to the next station. Everyone in your team has a job, so nobody just watches. Read the instructions on your table first. If something is hard to read, ask a Scouter and they will read it to you. Spelling does not count against you. At the radio station, keep your voice low. At the paper aeroplane station, only one aeroplane flies at a time, and nobody throws at people. Any questions? Then teams, go to your first station. Start."</p>
+
+  <h2>Scouter jobs</h2>
+  <table>
+    <tr><th style="width:27%">Job</th><th>What to do</th></tr>
+    <tr><td>Coordinator and timekeeper</td><td>Runs the timetable. Calls each round and changeover. Points teams to the next station using the rotation board. Leads the briefing and the results.</td></tr>
+    <tr><td>Marker (one or two)</td><td>Collects sheets at each changeover. Marks them at the marking table (page 20). Writes the score and initials on the sheet. Enters the score on the scoreboard (page 21).</td></tr>
+    <tr><td>Station 2 Scouter</td><td>Sets out the two radios on channel 1. Reads each message card aloud once to the sender. Keeps the volume low. Collects the recording sheet.</td></tr>
+    <tr><td>Quizmaster (Station 5)</td><td>Reads each question and all four answers aloud, using page 19. Never shows page 19 to the Scouts.</td></tr>
+    <tr><td>Station 6 Scouter</td><td>Controls the launch line and safety. Allows one aeroplane in the air at a time. Records scores on page 18.</td></tr>
+    <tr><td>Stations 1, 3 and 4</td><td>Teams work from their sheets. A Scouter from the marking table can help if asked.</td></tr>
+  </table>
+  <p><b>Fewer Scouters.</b> With five, the coordinator also does the marking between rounds. With four, the coordinator marks and a helper (who is not a Scouter) collects sheets. Never cut the Station 6 Scouter, the Station 2 Scouter or the quizmaster. Helpers must not read the quiz booklet or mark sheets alone.</p>
+
+  <h2>Marking</h2>
+  <p>Mark each sheet during the round where you can, so most scores are in before round 6 ends. Each sheet must show patrol, team, station, score out of 20 and Scouter initials before it goes on the scoreboard. Use page 20 for Stations 1 to 4 and page 19 for the quiz.</p>
+
+  <span class="pg">Page 1 of 22</span>
+</section>
+
+<!-- ============ PAGE 2: SCOUTER ============ -->
+<section class="page scouter">
+  <div class="hdr">
+    <div><span class="tag">SCOUTER ONLY. Do not hand out.</span></div>
+    <div><b>Page 2 of 2: equipment, printing, safety, rotation</b></div>
+  </div>
+
+  <h2>Equipment checklist (up to 24 Scouts)</h2>
+  <table>
+    <tr><th style="width:40%">Item</th><th style="width:12%">Qty</th><th>Notes</th></tr>
+    <tr><td>Activity tables</td><td>5</td><td>Stations 1, 3, 4, 5 and 6. Station 2 has none.</td></tr>
+    <tr><td>Marking table</td><td>1</td><td>Near the door, away from all stations</td></tr>
+    <tr><td>Chairs</td><td>32</td><td>24 Scouts, 6 Scouters, 2 spare</td></tr>
+    <tr><td>Walkie-talkies (licence-exempt PMR446)</td><td>2</td><td>Set both to channel 1. Only Station 2 uses them.</td></tr>
+    <tr><td>Spare batteries or charged radio packs</td><td>4</td><td>Charge everything the day before</td></tr>
+    <tr><td>Clipboards / pens / spare pens</td><td>12 / 30 / 10</td><td>One clipboard per team, plus Station 2 recorders</td></tr>
+    <tr><td>A4 plain paper for aeroplanes</td><td>100 sheets</td><td>Not counted in the printing total below</td></tr>
+    <tr><td>Masking tape / measuring tape (5 m)</td><td>2 rolls / 1</td><td>Station 6 target and launch line</td></tr>
+    <tr><td>Timer or phone timer / stapler / first aid kit</td><td>1 / 1 / 1</td><td>Check the first aid kit is stocked</td></tr>
+  </table>
+
+  <h2>Printing checklist (master document: 22 pages)</h2>
+  <table>
+    <tr><th>Document (page)</th><th>Copies</th><th>Sides</th><th>Size</th><th>Sheets</th></tr>
+    <tr><td>Scouter pages 1 and 2</td><td>3</td><td>Double</td><td>A4</td><td>3</td></tr>
+    <tr><td>Station signs, pages 3 to 8 (one sign per sheet)</td><td>1</td><td>Single</td><td>A4 landscape</td><td>6</td></tr>
+    <tr><td>Station 1 team sheet (page 9)</td><td>6</td><td>Single</td><td>A4</td><td>6</td></tr>
+    <tr><td>Station 2 message cards (page 10)</td><td>1</td><td>Single</td><td>A4</td><td>1</td></tr>
+    <tr><td>Station 2 recording sheet (page 11)</td><td>6</td><td>Single</td><td>A4</td><td>6</td></tr>
+    <tr><td>Station 3 team sheet (pages 12 and 13)</td><td>6</td><td>Double</td><td>A4</td><td>6</td></tr>
+    <tr><td>Station 4 team sheet (pages 14 and 15)</td><td>6</td><td>Double</td><td>A4</td><td>6</td></tr>
+    <tr><td>Station 5 answer sheet (page 16)</td><td>6</td><td>Single</td><td>A4</td><td>6</td></tr>
+    <tr><td>Station 6 instruction sheet (page 17)</td><td>1</td><td>Single</td><td>A4</td><td>1</td></tr>
+    <tr><td>Station 6 scoring sheet (page 18)</td><td>1</td><td>Single</td><td>A4</td><td>1</td></tr>
+    <tr><td>Quizmaster sheet (page 19)</td><td>1</td><td>Single</td><td>A4</td><td>1</td></tr>
+    <tr><td>Marking guide (page 20)</td><td>2</td><td>Single</td><td>A4</td><td>2</td></tr>
+    <tr><td>Scoreboard (page 21)</td><td>1</td><td>Single</td><td>A4</td><td>1</td></tr>
+    <tr><td>Competency mapping (page 22)</td><td>1</td><td>Single</td><td>A4</td><td>1</td></tr>
+    <tr><td><b>Total physical sheets</b></td><td></td><td></td><td></td><td><b>47</b></td></tr>
+  </table>
+  <p class="small">Print all pages at 100 percent. Do not tick "fit to page". Print the signs and the station 2 cards once each and reuse them. Only the team sheets and the recording sheet need six copies.</p>
+
+  <h2>Safety and accessibility</h2>
+  <ul>
+    <li>Only one paper aeroplane is in the air at Station 6. Scouts wait for "Launch" and "Retrieve". Nobody throws towards people.</li>
+    <li>Keep walkways clear. Keep the radio volume low. Use the first aid kit and the group's incident process for any injury.</li>
+    <li>Scouts with dyslexia: read instructions aloud if asked. Do not penalise spelling. Never show the quiz page or marking pages to Scouts.</li>
+  </ul>
+
+  <h2>Master rotation schedule (display on the wall)</h2>
+  <table class="wide">
+    <tr><th>Round</th><th>Time</th><th>{{PATROL_A}} Team 1</th><th>{{PATROL_A}} Team 2</th><th>{{PATROL_B}} Team 1</th><th>{{PATROL_B}} Team 2</th><th>{{PATROL_C}} Team 1</th><th>{{PATROL_C}} Team 2</th></tr>
+    <tr><td>1</td><td>0:05</td><td>Station 1</td><td>Station 2</td><td>Station 3</td><td>Station 4</td><td>Station 5</td><td>Station 6</td></tr>
+    <tr><td>2</td><td>0:16</td><td>Station 2</td><td>Station 3</td><td>Station 4</td><td>Station 5</td><td>Station 6</td><td>Station 1</td></tr>
+    <tr><td>3</td><td>0:27</td><td>Station 3</td><td>Station 4</td><td>Station 5</td><td>Station 6</td><td>Station 1</td><td>Station 2</td></tr>
+    <tr><td>4</td><td>0:38</td><td>Station 4</td><td>Station 5</td><td>Station 6</td><td>Station 1</td><td>Station 2</td><td>Station 3</td></tr>
+    <tr><td>5</td><td>0:49</td><td>Station 5</td><td>Station 6</td><td>Station 1</td><td>Station 2</td><td>Station 3</td><td>Station 4</td></tr>
+    <tr><td>6</td><td>1:00</td><td>Station 6</td><td>Station 1</td><td>Station 2</td><td>Station 3</td><td>Station 4</td><td>Station 5</td></tr>
+  </table>
+  <p class="small">Each team moves to the next station number at every changeover. Each team visits every station once, and no two teams share a station in the same round. The timekeeper reads out the next station for each team at each changeover.</p>
+
+  <span class="pg">Page 2 of 22</span>
+</section>
+
+<!--SIGNS-->
+
+<!-- ============ PAGE 9: STATION 1 TEAM SHEET ============ -->
+<section class="page scout s1">
+  <div class="hdr">
+    <div><span class="tag">SCOUT MATERIAL</span></div>
+    <div><b>Station 1 of 6</b></div>
+  </div>
+  <h1>Station 1: NATO Codebreakers</h1>
+  <p><b>Patrol:</b> <span class="ans" style="width:44mm"></span> <b>Team:</b> <span class="ans" style="width:14mm"></span> <b>Score /20:</b> <span class="ans" style="width:14mm"></span> <b>Initials:</b> <span class="ans" style="width:16mm"></span></p>
+  <p class="small">Each Scout does their own section alone for 5 minutes. Then the team fills in the final box together.</p>
+
+  <table class="wide s1t">
+  <tr class="sh"><td colspan="2"><b>Scout 1</b></td></tr><tr><td style="width:76%">a) Decode: <b>Lima Alfa November Delta</b></td><td></td></tr><tr><td style="width:76%">b) Write the NATO words for <b>RUNWAY</b></td><td></td></tr><tr><td style="width:76%">c) Missing word: Papa, Quebec, Romeo, <b>____</b>, Tango</td><td></td></tr><tr><td style="width:76%">d) The NATO word <b>Tango</b> stands for this letter:</td><td></td></tr><tr class="sh"><td colspan="2"><b>Scout 2</b></td></tr><tr><td style="width:76%">a) Decode: <b>Sierra Tango Alfa Romeo</b></td><td></td></tr><tr><td style="width:76%">b) Write the NATO words for <b>FLY</b></td><td></td></tr><tr><td style="width:76%">c) Missing word: Whiskey, X-ray, Yankee, <b>____</b></td><td></td></tr><tr><td style="width:76%">d) The NATO word <b>Alfa</b> stands for this letter:</td><td></td></tr><tr class="sh"><td colspan="2"><b>Scout 3</b></td></tr><tr><td style="width:76%">a) Decode: <b>Kilo November Oscar Tango</b></td><td></td></tr><tr><td style="width:76%">b) Write the NATO words for <b>AIR</b></td><td></td></tr><tr><td style="width:76%">c) Missing word: Mike, <b>____</b>, Oscar, Papa</td><td></td></tr><tr><td style="width:76%">d) The NATO word <b>X-ray</b> stands for this letter:</td><td></td></tr><tr class="sh"><td colspan="2"><b>Scout 4</b></td></tr><tr><td style="width:76%">a) Decode: <b>Hotel Oscar Tango Echo Lima</b></td><td></td></tr><tr><td style="width:76%">b) Write the NATO words for <b>RADAR</b></td><td></td></tr><tr><td style="width:76%">c) Missing word: Foxtrot, Golf, <b>____</b>, India</td><td></td></tr><tr><td style="width:76%">d) The NATO word <b>India</b> stands for this letter:</td><td></td></tr>
+  </table>
+
+  <h2>Final team challenge (4 points)</h2>
+  <p class="small">Copy each letter from part d, Scout 1 first. Write the word. 1 point per correct box.</p>
+  <table class="wide">
+    <tr><th>Scout 1</th><th>Scout 2</th><th>Scout 3</th><th>Scout 4</th></tr>
+    <tr><td style="height:9mm"></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <span class="pg">Page 9 of 22</span>
+</section>
+
+<!-- ============ PAGE 10: STATION 2 MESSAGE CARDS ============ -->
+<section class="page scout">
+  <div class="hdr">
+    <div><span class="tag">SCOUT MATERIAL: print once and reuse</span></div>
+    <div><b>Station 2 of 6: message cards</b></div>
+  </div>
+  <h1>Station 2: Air Traffic Control</h1>
+  <p class="small">Cut this page in half along the line. Each half is one card for one pair. The Scouter reads each message to the sender once. Keep the card with the sending pair. The receiving pair must not see it.</p>
+
+  <h2>Card for PAIR A (send these to Pair B)</h2>
+  <table class="wide">
+    <tr><th style="width:6%">No.</th><th>Facts to send</th><th>Say (read back to the receiver)</th></tr>
+    <tr><td>1</td><td>Callsign <b>Kestrel 417</b>. Runway <b>27</b>. Altitude <b>3,000 feet</b>.</td><td>"Kestrel four one seven, runway two seven, descend to altitude three thousand feet. Over."</td></tr>
+    <tr><td>2</td><td>Callsign <b>Heron 258</b>. Destination <b>Cliff Harbour</b>. Altitude <b>4,500 feet</b>.</td><td>"Heron two five eight, destination Cliff Harbour, climb to altitude four thousand five hundred feet. Over."</td></tr>
+    <tr><td>3</td><td>Callsign <b>Falcon 903</b>. Registration <b>Hotel Foxtrot Yankee Lima</b>. Runway <b>09</b>.</td><td>"Falcon nine zero three, registration Hotel Foxtrot Yankee Lima, runway zero niner. Over."</td></tr>
+  </table>
+
+  <div class="cut">Cut here</div>
+
+  <h2>Card for PAIR B (send these to Pair A)</h2>
+  <table class="wide">
+    <tr><th style="width:6%">No.</th><th>Facts to send</th><th>Say (read back to the receiver)</th></tr>
+    <tr><td>1</td><td>Callsign <b>Curlew 642</b>. Runway <b>18</b>. Altitude <b>2,000 feet</b>.</td><td>"Curlew six four two, runway one eight, maintain altitude two thousand feet. Over."</td></tr>
+    <tr><td>2</td><td>Callsign <b>Osprey 174</b>. Destination <b>Stone Field</b>. Altitude <b>5,500 feet</b>.</td><td>"Osprey one seven four, destination Stone Field, maintain altitude five thousand five hundred feet. Over."</td></tr>
+    <tr><td>3</td><td>Callsign <b>Merlin 531</b>. Registration <b>Sierra Kilo Lima Oscar</b>. Runway <b>36</b>.</td><td>"Merlin five three one, registration Sierra Kilo Lima Oscar, runway three six. Over."</td></tr>
+  </table>
+  <p class="small"><b>Radio:</b> switch on, channel 1, volume low. Hold the radio about 5 cm from your mouth. Press to talk, wait one second, say the callsign, then the message, then "over". Let go to listen. Finish with "out". Say each number on its own: 27 is "two seven". Callsigns and registrations are invented.</p>
+
+  <span class="pg">Page 10 of 22</span>
+</section>
+
+<!-- ============ PAGE 11: STATION 2 RECORDING SHEET ============ -->
+<section class="page scout">
+  <div class="hdr">
+    <div><span class="tag">SCOUT MATERIAL</span></div>
+    <div><b>Station 2 of 6: recording sheet</b></div>
+  </div>
+  <h1>Station 2: Air Traffic Control</h1>
+  <p><b>Patrol:</b> <span class="ans" style="width:50mm"></span> <b>Team:</b> <span class="ans" style="width:20mm"></span> <b>Score out of 20:</b> <span class="ans" style="width:18mm"></span> <b>Initials:</b> <span class="ans" style="width:20mm"></span></p>
+  <p class="small">Each Scout takes a turn on the radio and a turn writing. Write numbers as digits and letters in capitals.</p>
+
+  <h2>PAIR A writes down what Pair B sends</h2>
+  <table class="wide">
+    <tr><th style="width:12%">Message</th><th>Callsign</th><th>Runway or destination</th><th>Altitude or registration</th></tr>
+    <tr><td>1</td><td style="height:16mm"></td><td></td><td></td></tr>
+    <tr><td>2</td><td style="height:16mm"></td><td></td><td></td></tr>
+    <tr><td>3</td><td style="height:16mm"></td><td></td><td></td></tr>
+  </table>
+
+  <div class="cut">Cut here</div>
+
+  <h2>PAIR B writes down what Pair A sends</h2>
+  <table class="wide">
+    <tr><th style="width:12%">Message</th><th>Callsign</th><th>Runway or destination</th><th>Altitude or registration</th></tr>
+    <tr><td>1</td><td style="height:16mm"></td><td></td><td></td></tr>
+    <tr><td>2</td><td style="height:16mm"></td><td></td><td></td></tr>
+    <tr><td>3</td><td style="height:16mm"></td><td></td><td></td></tr>
+  </table>
+
+  <p>Every Scout used a radio and recorded: <span class="box"></span> Yes</p>
+
+  <span class="pg">Page 11 of 22</span>
+</section>
+
+<!-- ============ PAGES 12 and 13: STATION 3 TEAM SHEET (DOUBLE-SIDED) ============ -->
+<section class="page scout">
+  <div class="hdr">
+    <div><span class="tag">SCOUT MATERIAL: print double-sided</span></div>
+    <div><b>Station 3 of 6: side A</b></div>
+  </div>
+  <h1>Station 3: Aircraft Investigators</h1>
+  <p><b>Patrol:</b> <span class="ans" style="width:36mm"></span> <b>Team:</b> <span class="ans" style="width:12mm"></span> <b>Score /20:</b> <span class="ans" style="width:12mm"></span> <b>Initials:</b> <span class="ans" style="width:14mm"></span></p>
+  <p class="small">Each Scout answers their own section. The team does the shared challenge on side B.</p>
+  <div style="text-align:center"><img src="../diagrams/aircraft-components.svg" style="width:132mm" alt="Unlabelled aircraft with numbered arrows 1 to 11"></div>
+
+  <h2>Scout 1: aircraft parts (1 point each, 4 in total)</h2>
+  <table class="wide">
+    <tr><th style="width:14%">Arrow</th><th>Name the part</th></tr>
+    <tr><td>1</td><td style="height:5.5mm"></td></tr>
+    <tr><td>3</td><td style="height:5.5mm"></td></tr>
+    <tr><td>5</td><td style="height:5.5mm"></td></tr>
+    <tr><td>7</td><td style="height:5.5mm"></td></tr>
+  </table>
+
+  <h2>Scout 2: controls (1 point each, 4 in total)</h2>
+  <p class="small">Name the control and say what it does. You need both for the point.</p>
+  <table class="wide">
+    <tr><th style="width:14%">Arrow</th><th style="width:36%">Name</th><th>What it does</th></tr>
+    <tr><td>8</td><td></td><td style="height:7mm"></td></tr>
+    <tr><td>9</td><td></td><td style="height:7mm"></td></tr>
+    <tr><td>10</td><td></td><td style="height:7mm"></td></tr>
+    <tr><td>11</td><td></td><td style="height:7mm"></td></tr>
+  </table>
+
+  <span class="pg">Page 12 of 22. Turn over for side B.</span>
+</section>
+
+<section class="page scout">
+  <div class="hdr">
+    <div><span class="tag">SCOUT MATERIAL: print double-sided</span></div>
+    <div><b>Station 3 of 6: side B</b></div>
+  </div>
+  <p><b>Patrol:</b> <span class="ans" style="width:44mm"></span> <b>Team:</b> <span class="ans" style="width:18mm"></span></p>
+
+  <h2>Scout 3: forces of flight (1 point each, 4 in total)</h2>
+  <div style="text-align:center"><img src="../diagrams/forces.svg" style="width:88mm" alt="Aircraft in level flight with numbered force arrows 1 to 4"></div>
+  <table class="wide">
+    <tr><th style="width:14%">Arrow</th><th>Name of the force (lift, weight, thrust or drag)</th></tr>
+    <tr><td>1</td><td style="height:6mm"></td></tr>
+    <tr><td>2</td><td style="height:6mm"></td></tr>
+    <tr><td>3</td><td style="height:7mm"></td></tr>
+    <tr><td>4</td><td style="height:7mm"></td></tr>
+  </table>
+
+  <h2>Scout 4: safety (1 point each, 4 in total)</h2>
+  <p class="small">For each hazard, write one danger and one safety rule. You need both for the point.</p>
+  <table class="wide">
+    <tr><th style="width:38%">Hazard</th><th style="width:31%">One danger</th><th>One safety rule</th></tr>
+    <tr><td>A. Propeller turning</td><td style="height:7mm"></td><td></td></tr>
+    <tr><td>B. Jet engine running</td><td style="height:7mm"></td><td></td></tr>
+    <tr><td>C. Aircraft moving</td><td style="height:7mm"></td><td></td></tr>
+    <tr><td>D. Vehicle near aircraft</td><td style="height:7mm"></td><td></td></tr>
+  </table>
+
+  <h2>Team challenge (4 points)</h2>
+  <p class="small">Arrows 2, 4 and 6 are not in any Scout's section. Name each part (1 point each). Write one safety rule for walking near a parked aeroplane (1 point).</p>
+  <p>Arrow 2: <span class="ans" style="width:38mm"></span> Arrow 4: <span class="ans" style="width:38mm"></span> Arrow 6: <span class="ans" style="width:38mm"></span></p>
+  <p>Safety rule: <span class="ans" style="width:140mm"></span></p>
+
+  <span class="pg">Page 13 of 22</span>
+</section>
+
+<!-- ============ PAGES 14 and 15: STATION 4 TEAM SHEET (DOUBLE-SIDED) ============ -->
+<section class="page scout">
+  <div class="hdr">
+    <div><span class="tag">SCOUT MATERIAL: print double-sided</span></div>
+    <div><b>Station 4 of 6: side A</b></div>
+  </div>
+  <h1>Station 4: Airport Operations</h1>
+  <p><b>Patrol:</b> <span class="ans" style="width:36mm"></span> <b>Team:</b> <span class="ans" style="width:12mm"></span> <b>Score /20:</b> <span class="ans" style="width:12mm"></span> <b>Initials:</b> <span class="ans" style="width:14mm"></span></p>
+  <div style="text-align:center"><img src="../diagrams/airport-landside-airside.svg" style="width:132mm" alt="Airport plan with numbered areas 1 to 6"></div>
+
+  <h2>Scout 1: airside and landside (1 point each, 4 in total)</h2>
+  <p class="small">Tick one box for each numbered area on the plan.</p>
+  <table class="wide">
+    <tr><th style="width:16%">Area</th><th style="width:28%">Airside</th><th>Landside</th></tr>
+    <tr><td>1</td><td><span class="box"></span></td><td><span class="box"></span></td></tr>
+    <tr><td>2</td><td><span class="box"></span></td><td><span class="box"></span></td></tr>
+    <tr><td>4</td><td><span class="box"></span></td><td><span class="box"></span></td></tr>
+    <tr><td>6</td><td><span class="box"></span></td><td><span class="box"></span></td></tr>
+  </table>
+
+  <h2>Scout 2: environmental hazards (1 point each, 4 in total)</h2>
+  <div style="text-align:center"><img src="../diagrams/hazard-icons.svg" style="width:160mm" alt="Pictures A to E of airport hazards"></div>
+  <p class="small">Choose from: foreign object debris, wildlife, fuel or oil spill, poor visibility.</p>
+  <p>A: <span class="ans" style="width:36mm"></span> B: <span class="ans" style="width:36mm"></span> C: <span class="ans" style="width:36mm"></span> D: <span class="ans" style="width:36mm"></span></p>
+
+  <span class="pg">Page 14 of 22. Turn over for side B.</span>
+</section>
+
+<section class="page scout">
+  <div class="hdr">
+    <div><span class="tag">SCOUT MATERIAL: print double-sided</span></div>
+    <div><b>Station 4 of 6: side B</b></div>
+  </div>
+  <p><b>Patrol:</b> <span class="ans" style="width:44mm"></span> <b>Team:</b> <span class="ans" style="width:18mm"></span></p>
+
+  <h2>Scout 3: airport signs (1 point each, 4 in total)</h2>
+  <div style="text-align:center"><img src="../diagrams/sign-panels.svg" style="width:124mm" alt="Sign pictures 1 to 5"></div>
+  <p class="small"><b>A.</b> Stop and wait here. Do not go further without permission.<br>
+  <b>B.</b> Shows where you are on the airfield.<br>
+  <b>C.</b> Points the way to another area.<br>
+  <b>D.</b> Warns of a hazard ahead. Take care.<br>
+  <b>E.</b> Something that is not allowed.</p>
+  <p>Sign 1: <span class="ans" style="width:30mm"></span> Sign 2: <span class="ans" style="width:30mm"></span> Sign 3: <span class="ans" style="width:30mm"></span> Sign 4: <span class="ans" style="width:30mm"></span></p>
+
+  <h2>Scout 4: apron safety (1 point each, 4 in total)</h2>
+  <p class="small">Match each situation to one rule. Write the rule letter.</p>
+  <p class="small"><b>A.</b> Keep to marked walkways on the apron.<br>
+  <b>B.</b> Stay well clear of jet blast and engine intakes.<br>
+  <b>C.</b> Stay clear of the arc a propeller turns through.<br>
+  <b>D.</b> Keep vehicles well clear of moving aircraft.<br>
+  <b>E.</b> Wait until the aircraft has stopped and the crew signal you forward.</p>
+  <table class="wide">
+    <tr><th>Situation</th><th style="width:18%">Rule letter</th></tr>
+    <tr><td>1. A person walks across the apron on a marked walkway.</td><td style="height:7mm"></td></tr>
+    <tr><td>2. A person walks behind a jet engine while it is running.</td><td></td></tr>
+    <tr><td>3. A vehicle drives close to the wing tip of a moving aircraft.</td><td></td></tr>
+    <tr><td>4. A person stands in front of a turning propeller.</td><td></td></tr>
+  </table>
+
+  <h2>Team challenge (4 points)</h2>
+  <p>Area 3 on the plan (dashed red line) is: <span class="ans" style="width:70mm"></span></p>
+  <p>Area 5 (taxiway) is airside or landside: <span class="ans" style="width:50mm"></span></p>
+  <p>Picture E is: <span class="ans" style="width:60mm"></span> Sign 5 is letter: <span class="ans" style="width:14mm"></span></p>
+
+  <span class="pg">Page 15 of 22</span>
+</section>
+
+<!-- ============ PAGE 16: STATION 5 TEAM ANSWER SHEET ============ -->
+<section class="page scout">
+  <div class="hdr">
+    <div><span class="tag">SCOUT MATERIAL</span></div>
+    <div><b>Station 5 of 6: quiz answer sheet</b></div>
+  </div>
+  <h1>Station 5: Aviation Knowledge Challenge</h1>
+  <p><b>Patrol:</b> <span class="ans" style="width:44mm"></span> <b>Team:</b> <span class="ans" style="width:18mm"></span> <b>Score out of 20:</b> <span class="ans" style="width:16mm"></span> <b>Initials:</b> <span class="ans" style="width:16mm"></span></p>
+  <div class="note">The Scouter reads each question and the four answers aloud. Talk about it as a team. Tick <b>one</b> box. If you change your mind, put a line through the wrong box and tick the right one. Writers change after questions 5, 10 and 15.</div>
+  <p><b>Writers:</b> Questions 1 to 5: Scout 1. Questions 6 to 10: Scout 2. Questions 11 to 15: Scout 3. Questions 16 to 20: Scout 4.</p>
+  <table>
+    <tr><th style="width:14%">Question</th><th style="width:21.5%" class="center">A</th><th style="width:21.5%" class="center">B</th><th style="width:21.5%" class="center">C</th><th style="width:21.5%" class="center">D</th></tr>
+    <tr><td>1</td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td></tr>
+    <tr><td>2</td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td></tr>
+    <tr><td>3</td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td></tr>
+    <tr><td>4</td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td></tr>
+    <tr><td>5</td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td></tr>
+    <tr><td>6</td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td></tr>
+    <tr><td>7</td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td></tr>
+    <tr><td>8</td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td></tr>
+    <tr><td>9</td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td></tr>
+    <tr><td>10</td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td></tr>
+    <tr><td>11</td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td></tr>
+    <tr><td>12</td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td></tr>
+    <tr><td>13</td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td></tr>
+    <tr><td>14</td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td></tr>
+    <tr><td>15</td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td></tr>
+    <tr><td>16</td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td></tr>
+    <tr><td>17</td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td></tr>
+    <tr><td>18</td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td></tr>
+    <tr><td>19</td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td></tr>
+    <tr><td>20</td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td><td class="center"><span class="box"></span></td></tr>
+  </table>
+
+  <span class="pg">Page 16 of 22</span>
+</section>
+
+<!-- ============ PAGE 17: STATION 6 INSTRUCTIONS (SCOUT, REUSABLE) ============ -->
+<section class="page scout">
+  <div class="hdr">
+    <div><span class="tag">SCOUT MATERIAL: print once and reuse</span></div>
+    <div><b>Station 6 of 6: instructions</b></div>
+  </div>
+  <h1>Station 6: Flight Challenge</h1>
+  <p><b>Build:</b> 4 minutes. <b>Test:</b> 2 minutes. <b>Scored flights:</b> 4 minutes. Two scored flights each. Your best flight counts.</p>
+
+  <div class="two">
+    <div>
+      <h2>Building</h2>
+      <ol>
+        <li>Use one A4 sheet only.</li>
+        <li>Fold it in half lengthways, then open it.</li>
+        <li>Fold the top two corners in to the centre line.</li>
+        <li>Fold the sloping edges in again to make wings.</li>
+        <li>Fold in half along the centre, wings outside. Then fold the wings flat.</li>
+      </ol>
+      <p class="small">Make both wings the same.</p>
+      <h2>Safety</h2>
+      <ul>
+        <li>Only one aeroplane in the air at a time.</li>
+        <li>Launch only when the Scouter says "Launch".</li>
+        <li>Do not throw towards people. Keep your feet behind the launch line.</li>
+        <li>Walk onto the lane only when the Scouter says "Retrieve".</li>
+        <li>Lane 4 m wide along a wall. Target centre 6 m from the launch line. Leave 2 m clear behind the target.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Scoring</h2>
+      <table>
+        <tr><th>Aeroplane comes to rest</th><th>Points</th></tr>
+        <tr><td>In the centre circle</td><td>5</td></tr>
+        <tr><td>In the middle ring</td><td>3</td></tr>
+        <tr><td>In the outer ring</td><td>1</td></tr>
+        <tr><td>Outside, or not on the floor</td><td>0</td></tr>
+      </table>
+      <p class="small">Touching a line scores the higher ring. Best of two flights per Scout (max 5). Team max 20.</p>
+    </div>
+  </div>
+
+  <h2>Target landing zone</h2>
+  <div style="text-align:center"><img src="../diagrams/target-layout.svg" style="width:100mm" alt="Top-down view of the lane, launch line and three rings"></div>
+
+  <span class="pg">Page 17 of 22</span>
+</section>
+
+<!-- ============ PAGE 18: STATION 6 SCORING (SCOUTER) ============ -->
+<section class="page scouter">
+  <div class="hdr">
+    <div><span class="tag">SCOUTER ONLY. Do not hand out.</span></div>
+    <div><b>Page 18 of 22: Station 6 scoring sheet</b></div>
+  </div>
+  <h1>Station 6: Flight Challenge: scoring sheet</h1>
+  <p>Record each attempt as 0, 1, 3 or 5. Best = the higher of the two attempts (max 5). Team total = four best scores (max 20). Enter the team totals on the scoreboard (page 21). Record any incident in the last row.</p>
+  <table>
+    <tr><th style="width:16%">Team</th><th style="width:15%">Scout</th><th style="width:14%">Attempt 1</th><th style="width:14%">Attempt 2</th><th style="width:14%">Best (max 5)</th><th>Notes</th></tr>
+    <tr><td rowspan="4">{{PATROL_A}} Team 1</td><td>Scout 1</td><td style="height:6.5mm"></td><td></td><td></td><td></td></tr>
+    <tr><td>Scout 2</td><td style="height:6.5mm"></td><td></td><td></td><td></td></tr>
+    <tr><td>Scout 3</td><td style="height:6.5mm"></td><td></td><td></td><td></td></tr>
+    <tr><td>Scout 4</td><td style="height:6.5mm"></td><td></td><td></td><td></td></tr>
+    <tr><td rowspan="4">{{PATROL_A}} Team 2</td><td>Scout 1</td><td style="height:6.5mm"></td><td></td><td></td><td></td></tr>
+    <tr><td>Scout 2</td><td style="height:6.5mm"></td><td></td><td></td><td></td></tr>
+    <tr><td>Scout 3</td><td style="height:6.5mm"></td><td></td><td></td><td></td></tr>
+    <tr><td>Scout 4</td><td style="height:6.5mm"></td><td></td><td></td><td></td></tr>
+    <tr><td rowspan="4">{{PATROL_B}} Team 1</td><td>Scout 1</td><td style="height:6.5mm"></td><td></td><td></td><td></td></tr>
+    <tr><td>Scout 2</td><td style="height:6.5mm"></td><td></td><td></td><td></td></tr>
+    <tr><td>Scout 3</td><td style="height:6.5mm"></td><td></td><td></td><td></td></tr>
+    <tr><td>Scout 4</td><td style="height:6.5mm"></td><td></td><td></td><td></td></tr>
+    <tr><td rowspan="4">{{PATROL_B}} Team 2</td><td>Scout 1</td><td style="height:6.5mm"></td><td></td><td></td><td></td></tr>
+    <tr><td>Scout 2</td><td style="height:6.5mm"></td><td></td><td></td><td></td></tr>
+    <tr><td>Scout 3</td><td style="height:6.5mm"></td><td></td><td></td><td></td></tr>
+    <tr><td>Scout 4</td><td style="height:6.5mm"></td><td></td><td></td><td></td></tr>
+    <tr><td rowspan="4">{{PATROL_C}} Team 1</td><td>Scout 1</td><td style="height:6.5mm"></td><td></td><td></td><td></td></tr>
+    <tr><td>Scout 2</td><td style="height:6.5mm"></td><td></td><td></td><td></td></tr>
+    <tr><td>Scout 3</td><td style="height:6.5mm"></td><td></td><td></td><td></td></tr>
+    <tr><td>Scout 4</td><td style="height:6.5mm"></td><td></td><td></td><td></td></tr>
+    <tr><td rowspan="4">{{PATROL_C}} Team 2</td><td>Scout 1</td><td style="height:6.5mm"></td><td></td><td></td><td></td></tr>
+    <tr><td>Scout 2</td><td style="height:6.5mm"></td><td></td><td></td><td></td></tr>
+    <tr><td>Scout 3</td><td style="height:6.5mm"></td><td></td><td></td><td></td></tr>
+    <tr><td>Scout 4</td><td style="height:6.5mm"></td><td></td><td></td><td></td></tr>
+  </table>
+  <p>Incidents or scoring queries: ______________________________________________________________</p>
+
+  <span class="pg">Page 18 of 22</span>
+</section>
+
+<!-- ============ PAGE 19: QUIZMASTER SHEET (SCOUTER) ============ -->
+<section class="page scouter">
+  <div class="hdr">
+    <div><span class="tag">SCOUTER ONLY. Quizmaster. Do not show to Scouts.</span></div>
+    <div><b>Page 19 of 22: quiz questions and answers</b></div>
+  </div>
+  <h1>Station 5: quizmaster sheet and answers</h1>
+  <p>Read the question, then A, B, C and D, slowly. Give the team about 20 seconds to agree. Move on. Do not confirm or correct an answer during the quiz. Each correct answer is 1 point (max 20). Do not reward speed. Writers change after questions 5, 10 and 15. Aim for about 30 seconds per question.</p>
+  <table>
+    <tr><th style="width:4%">No.</th><th style="width:30%">Question</th><th style="width:16%">A</th><th style="width:16%">B</th><th style="width:16%">C</th><th style="width:16%">D</th><th style="width:2%"></th></tr>
+    <tr><td>1</td><td>Who made the first controlled powered flight in 1903?</td><td>Charles Lindbergh</td><td>Amelia Earhart</td><td><b>The Wright brothers</b></td><td>The Montgolfier brothers</td><td>C</td></tr>
+    <tr><td>2</td><td>In which year was that first flight?</td><td><b>1903</b></td><td>1927</td><td>1789</td><td>1915</td><td>A</td></tr>
+    <tr><td>3</td><td>Where did that first flight take place?</td><td>Paris, France</td><td>Dublin, Ireland</td><td>Dayton, Ohio</td><td><b>Kitty Hawk, North Carolina</b></td><td>D</td></tr>
+    <tr><td>4</td><td>About how long did that first flight last?</td><td>One minute</td><td><b>Twelve seconds</b></td><td>Five minutes</td><td>One hour</td><td>B</td></tr>
+    <tr><td>5</td><td>Why does a hot air balloon rise?</td><td><b>The air inside is hotter, so lighter</b></td><td>The balloon is filled with heavy gas</td><td>Wind pushes it up from below</td><td>It has a small motor</td><td>A</td></tr>
+    <tr><td>6</td><td>How does the pilot make the balloon go up?</td><td>Opens the vent at the top</td><td>Pulls a rip cord</td><td><b>Turns on the burner</b></td><td>Pedals the basket</td><td>C</td></tr>
+    <tr><td>7</td><td>How does the pilot make the balloon come down?</td><td>Turns up the burner</td><td><b>Opens the vent at the top</b></td><td>Steers with a rudder</td><td>Opens the basket door</td><td>B</td></tr>
+    <tr><td>8</td><td>How does a hot air balloon steer?</td><td>With a rudder</td><td>With a steering wheel</td><td>With a motor on each side</td><td><b>By rising or descending to find the right wind</b></td><td>D</td></tr>
+    <tr><td>9</td><td>Which planet is closest to the Sun?</td><td><b>Mercury</b></td><td>Venus</td><td>Earth</td><td>Mars</td><td>A</td></tr>
+    <tr><td>10</td><td>Which planet is third from the Sun?</td><td>Venus</td><td>Mars</td><td><b>Earth</b></td><td>Jupiter</td><td>C</td></tr>
+    <tr><td>11</td><td>Which planet is fifth from the Sun?</td><td>Mars</td><td>Saturn</td><td>Uranus</td><td><b>Jupiter</b></td><td>D</td></tr>
+    <tr><td>12</td><td>Which planet is eighth from the Sun?</td><td>Uranus</td><td><b>Neptune</b></td><td>Saturn</td><td>Venus</td><td>B</td></tr>
+    <tr><td>13</td><td>What is the star at the centre of our solar system?</td><td>Polaris</td><td>The Moon</td><td><b>The Sun</b></td><td>Sirius</td><td>C</td></tr>
+    <tr><td>14</td><td>Which force pushes an aeroplane forward?</td><td><b>Thrust</b></td><td>Weight</td><td>Drag</td><td>Lift</td><td>A</td></tr>
+    <tr><td>15</td><td>Which force pulls an aeroplane down?</td><td>Lift</td><td><b>Weight</b></td><td>Thrust</td><td>Drag</td><td>B</td></tr>
+    <tr><td>16</td><td>Where does the pilot sit?</td><td>The cabin</td><td>The hold</td><td>The tail</td><td><b>The cockpit</b></td><td>D</td></tr>
+    <tr><td>17</td><td>Which control moves the nose up and down?</td><td><b>Elevator</b></td><td>Rudder</td><td>Aileron</td><td>Flap</td><td>A</td></tr>
+    <tr><td>18</td><td>Which controls make the aeroplane roll?</td><td>Elevators</td><td>Rudder</td><td><b>Ailerons</b></td><td>Flaps</td><td>C</td></tr>
+    <tr><td>19</td><td>Which airport area is before the security check?</td><td>Airside</td><td><b>Landside</b></td><td>Apron</td><td>Runway</td><td>B</td></tr>
+    <tr><td>20</td><td>Where do aeroplanes park, load and unload?</td><td>Landside</td><td>Taxiway</td><td>Terminal</td><td><b>Apron</b></td><td>D</td></tr>
+  </table>
+  <p>Count of answers: A 5, B 5, C 5, D 5. Bold marks the correct answer on this page only. Explain answers after the quiz, at the results stage.</p>
+
+  <span class="pg">Page 19 of 22</span>
+</section>
+
+<!-- ============ PAGE 20: MARKING GUIDE (SCOUTER) ============ -->
+<section class="page scouter">
+  <div class="hdr">
+    <div><span class="tag">SCOUTER ONLY. Marking guide.</span></div>
+    <div><b>Page 20 of 22: Stations 1 to 4</b></div>
+  </div>
+  <h1>Marking guide: Stations 1 to 4 (and the Station 2 card)</h1>
+  <p>Each item is 1 point unless stated. No part marks unless stated. Accept any spelling that is clearly the intended word. Do not mark speed. Each station totals 20. Write the total out of 20 on the sheet.</p>
+  <table>
+    <tr><th style="width:15%">Station</th><th style="width:43%">Items and correct answers</th><th>Points and notes</th></tr>
+    <tr><td><b>1 NATO</b></td><td><b>Each Scout:</b> a) decode LAND, STAR, KNOT, HOTEL (whole word only). b) spell RUNWAY = Romeo Uniform November Whiskey Alfa Yankee; FLY = Foxtrot Lima Yankee; AIR = Alfa India Romeo; RADAR = Romeo Alfa Delta Alfa Romeo (all letters). c) missing word: Sierra, Zulu, November, Hotel. d) key letter: T, A, X, I. <b>Final team boxes:</b> T A X I in order (Scout 1 first).</td><td>4 per Scout = 16. Final: 1 per correct box = 4. Total 20. Accept Alpha or Juliet. Accept a clear spelling slip in a NATO word. Letters instead of NATO words in b) = 0. Words instead of letters in d) = 0. The NATO spelling of TAXI is not marked.</td></tr>
+    <tr><td><b>2 ATC</b></td><td><b>Recording sheets.</b> For each of the 6 messages, mark 3 facts: callsign; runway or destination; altitude or registration. Pair A card: 1 Kestrel 417, runway 27, 3,000 ft. 2 Heron 258, Cliff Harbour, 4,500 ft. 3 Falcon 903, registration HFYL, runway 09. Pair B card: 1 Curlew 642, runway 18, 2,000 ft. 2 Osprey 174, Stone Field, 5,500 ft. 3 Merlin 531, registration SKLO, runway 36.</td><td>18 facts (1 each, whole fact only). Accept digits or words for numbers, and "3000" for "3,000 feet". A registration with one wrong letter = 0. <b>NATO use (2):</b> 1 point if Pair A said its registration in NATO words, 1 point if Pair B did. The Station 2 Scouter listens and marks. Total 20.</td></tr>
+    <tr><td><b>3 Aircraft</b></td><td><b>Scout 1 (arrows):</b> 1 fuselage; 3 wing; 5 vertical tail (fin); 7 landing gear. <b>Scout 2 (name AND what it does):</b> 8 aileron, rolls the aircraft; 9 elevator, nose up and down; 10 rudder, nose left and right; 11 flaps, more lift at low speed. <b>Scout 3:</b> 1 lift; 2 weight (gravity accepted); 3 thrust; 4 drag. <b>Scout 4 (danger AND rule):</b> A propeller; B jet engine intake and exhaust; C aeroplane moving on the ground; D vehicle near an aeroplane. <b>Team:</b> 2 cockpit; 4 engine; 6 horizontal tail or tailplane. Plus a sensible rule for walking near a parked aeroplane.</td><td>Scouts 1 to 4 = 4 each (16). Scout 2: name alone = 0. Scout 4: danger alone or rule alone = 0. Team: 3 for the parts, 1 for a sensible rule (for example: keep clear of the wings and tail, do not walk under the aeroplane). "Be careful" alone = 0. Total 20.</td></tr>
+    <tr><td><b>4 Airport</b></td><td><b>Scout 1:</b> area 1 landside; 2 landside; 4 airside; 6 airside. <b>Scout 2:</b> A foreign object debris (FOD); B wildlife (birds); C fuel or oil spill; D poor visibility (fog). <b>Scout 3:</b> sign 1 = A; sign 2 = B; sign 3 = C; sign 4 = D. <b>Scout 4:</b> situation 1 = A; 2 = B; 3 = D; 4 = C (E is not used). <b>Team:</b> area 3 = security line (airside boundary); area 5 = airside; picture E = adverse weather or heavy rain; sign 5 = E.</td><td>Scouts 1 to 4 = 4 each (16). Team = 4 (area 3, area 5, picture E, sign 5, 1 each). Accept "rain", "storm", "bad weather" for E. Accept "boundary" or "security checkpoint" for area 3. Signs are simplified pictures: accept any answer that matches the meaning. Total 20.</td></tr>
+  </table>
+  <p><b>Stations 5 and 6:</b> quiz marks come from page 19 (1 per correct answer). Station 6 marks come from page 18 (max 5 per Scout, max 20 per team).</p>
+  <p><b>Before you hand back a sheet:</b> patrol, team, station, score out of 20, initials. Then enter the score on page 21.</p>
+
+  <span class="pg">Page 20 of 22</span>
+</section>
+
+<!-- ============ PAGE 21: SCOREBOARD (SCOUTER) ============ -->
+<section class="page scouter">
+  <div class="hdr">
+    <div><span class="tag">SCOUTER ONLY. Scoreboard.</span></div>
+    <div><b>Page 21 of 22: master scoreboard</b></div>
+  </div>
+  <h1>Master scoreboard</h1>
+  <p>Enter each station score as it is marked. Each station is out of 20. Team total is out of 120. Patrol total is out of 240 (the two teams added together).</p>
+  <table>
+    <tr><th style="width:17%">Patrol</th><th style="width:10%">Team</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>S5</th><th>S6</th><th style="width:12%">Team total (/120)</th></tr>
+    <tr><td rowspan="2">{{PATROL_A}}</td><td>1</td><td style="height:7mm"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>2</td><td style="height:7mm"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td rowspan="2">{{PATROL_B}}</td><td>1</td><td style="height:7mm"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>2</td><td style="height:7mm"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td rowspan="2">{{PATROL_C}}</td><td>1</td><td style="height:7mm"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>2</td><td style="height:7mm"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <h2>Patrol positions</h2>
+  <table>
+    <tr><th style="width:24%">Patrol</th><th>Team 1 total</th><th>Team 2 total</th><th>Combined (/240)</th><th style="width:16%">Position</th></tr>
+    <tr><td>{{PATROL_A}}</td><td style="height:8mm"></td><td></td><td></td><td></td></tr>
+    <tr><td>{{PATROL_B}}</td><td style="height:8mm"></td><td></td><td></td><td></td></tr>
+    <tr><td>{{PATROL_C}}</td><td style="height:8mm"></td><td></td><td></td><td></td></tr>
+  </table>
+  <p><b>Ties:</b> patrols with the same combined score share a position (for example "=1st"). The next patrol takes the place after the shared places (1, 1, 3). Do not run a speed challenge to break a tie.</p>
+  <p><b>Announcing:</b> read the positions from the bottom up, giving each patrol's combined score out of 240. Then announce the winner.</p>
+
+  <span class="pg">Page 21 of 22</span>
+</section>
+
+<!-- ============ PAGE 22: COMPETENCY MAPPING (SCOUTER) ============ -->
+<section class="page scouter">
+  <div class="hdr">
+    <div><span class="tag">SCOUTER ONLY. Badge mapping.</span></div>
+    <div><b>Page 22 of 22: Stage 3 competency mapping</b></div>
+  </div>
+  <h1>Air Adventure Skills Stage 3: competency mapping</h1>
+  <p><b>Status: provisional. Not verified against official Scouting Ireland documents.</b> The official Air Activities material could not be opened when this was prepared. The items below come from search summaries only. Before a requirement is recorded as met, check the current Air Activities logbook. Taking part in a team activity does not complete an individual requirement.</p>
+  <table>
+    <tr><th style="width:9%">Ref</th><th style="width:34%">Item (paraphrased, not verified)</th><th style="width:12%">Station</th><th style="width:15%">Coverage</th><th>Individual assessment still needed</th></tr>
+    <tr><td>S3-A</td><td>Know the difference between airside and landside</td><td>4</td><td>Partly covered (recognition only)</td><td>Yes: Scouter discusses airside and landside with each Scout</td></tr>
+    <tr><td>S3-B</td><td>Discuss the Wright brothers' first flight</td><td>5 (quiz 1 to 4)</td><td>Partly covered (multiple choice)</td><td>Yes: discussion with each Scout</td></tr>
+    <tr><td>S3-C</td><td>Discuss how hot air balloons work and how they are controlled</td><td>5 (quiz 5 to 8)</td><td>Partly covered (multiple choice)</td><td>Yes: the main gap. Discuss with each Scout.</td></tr>
+    <tr><td>S3-D</td><td>Know the main parts of an aeroplane</td><td>3</td><td>Covered for naming</td><td>Scouter asks what the parts do, if the logbook requires it</td></tr>
+    <tr><td>S3-E</td><td>Know the rules of safety around an aeroplane</td><td>3 and 4</td><td>Partly covered (written and matching)</td><td>Yes: each Scout states the rules in their own words</td></tr>
+    <tr><td>S3-F</td><td>Discuss the dangers of different air activities and the precautions</td><td>3 and 4</td><td>Partly covered (written and matching)</td><td>Yes: discuss one air activity with each Scout</td></tr>
+  </table>
+  <h2>Topics in this programme that are not confirmed as Stage 3 items</h2>
+  <p>NATO alphabet and radio procedure (Stations 1 and 2); forces of flight and control surfaces (Station 3); airport signs and apron rules (Station 4); solar system and general aviation (Station 5); paper aeroplane flight (Station 6). These are learning activities. Do not record them as Stage 3 requirements unless the official logbook lists them.</p>
+  <h2>Sources found (not opened)</h2>
+  <ul class="small">
+    <li>ONE Programme Adventure Skills Handbook: irelandscouts.ie (Dec 2022 per URL)</li>
+    <li>Adventure Skills Handbook 2025: scouting360.ie (September 2025 per URL)</li>
+    <li>Adventure Skills Air Activities Logbook: irelandscouts.ie (16/12/2022 per search)</li>
+    <li>Draft Air Activities logbook, "Draft Version 1.00 Dec 17": copy hosted on supabase.co</li>
+  </ul>
+  <p><b>To complete this page:</b> allow the official hosts above in the session network settings, or read the current logbook yourself, then update the table.</p>
+
+  <span class="pg">Page 22 of 22</span>
+</section>
+
+</body>
+</html>

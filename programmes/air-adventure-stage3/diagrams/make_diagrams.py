@@ -279,18 +279,41 @@ def sign_panels_scouter():
     return _with_legend(base, lines, 540)
 
 
+def target_layout():
+    """Station 6: top-down view of the lane, launch line and the three scoring rings."""
+    w, h = 600, 420
+    s = HEAD.format(w=w, h=h)
+    # lane (4 m wide, 10 m long) drawn at 40 px per metre, with the wall on the left
+    s += '<rect x="60" y="20" width="160" height="380" fill="#f2f2f2" stroke="#000" stroke-width="3"/>'
+    s += '<rect x="40" y="20" width="20" height="380" fill="#7f7f7f"/>'
+    # target centre 6 m from the launch line (launch line at y=380, centre at y=140)
+    cx, cy = 140, 140
+    for r, col in [(60, "#ffffff"), (40, "#ffffff"), (20, "#ffffff")]:
+        pass
+    s += f'<circle cx="{cx}" cy="{cy}" r="60" fill="#fff" stroke="#000" stroke-width="3"/>'
+    s += f'<circle cx="{cx}" cy="{cy}" r="40" fill="#fff" stroke="#000" stroke-width="3"/>'
+    s += f'<circle cx="{cx}" cy="{cy}" r="20" fill="#000" stroke="#000" stroke-width="3"/>'
+    # launch line and dimension
+    s += '<line x1="60" y1="380" x2="220" y2="380" stroke="#000" stroke-width="6"/>'
+    s += '<line x1="250" y1="140" x2="250" y2="380" stroke="#000" stroke-width="2"/>'
+    s += '<text x="262" y="265" font-size="20">6 m</text>'
+    s += '<text x="240" y="402" font-size="20">Launch line</text>'
+    s += '<text x="262" y="150" font-size="20">Target</text>'
+    s += '<text x="240" y="40" font-size="20">Wall (left)</text>'
+    s += '<text x="330" y="250" font-size="24" font-weight="bold">Centre circle: 5 points</text>'
+    s += '<text x="330" y="285" font-size="24" font-weight="bold">Middle ring: 3 points</text>'
+    s += '<text x="330" y="320" font-size="24" font-weight="bold">Outer ring: 1 point</text>'
+    return s + '</svg>'
+
+
 if __name__ == "__main__":
     files = {
         "aircraft-components.svg": aircraft_components(),
-        "aircraft-components-scouter.svg": aircraft_components_marked(),
         "forces.svg": forces(),
-        "forces-scouter.svg": forces_marked(),
         "airport-landside-airside.svg": landside_airside_plan(),
         "hazard-icons.svg": hazard_icons(),
         "sign-panels.svg": sign_panels(),
-        "airport-landside-airside-scouter.svg": airport_plan_scouter(),
-        "hazard-icons-scouter.svg": hazard_icons_scouter(),
-        "sign-panels-scouter.svg": sign_panels_scouter(),
+        "target-layout.svg": target_layout(),
     }
     for name, content in files.items():
         with open(os.path.join(HERE, name), "w", encoding="utf-8") as fh:
