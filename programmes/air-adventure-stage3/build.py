@@ -43,17 +43,17 @@ DOCUMENTS = [
 ]
 
 CSS = """
-@page { size: A4; margin: 16mm 16mm 16mm 16mm; }
+@page { size: A4; margin: 12mm 14mm 12mm 14mm; }
 * { box-sizing: border-box; }
-body { font-family: Arial, Verdana, sans-serif; font-size: 14pt; line-height: 1.55;
+body { font-family: Arial, Verdana, sans-serif; font-size: 14pt; line-height: 1.4;
        color: #000; background: #fff; margin: 0; }
 h1 { font-size: 24pt; margin: 0 0 6mm 0; }
-h2 { font-size: 19pt; margin: 8mm 0 4mm 0; break-before: page; }
+h2 { font-size: 18pt; margin: 4mm 0 3mm 0; break-before: page; }
 h2.first { break-before: auto; }
 h3 { font-size: 16pt; margin: 6mm 0 3mm 0; }
 p, li { margin: 0 0 3mm 0; }
 table { border-collapse: collapse; width: 100%; margin: 3mm 0 5mm 0; font-size: 13pt; }
-th, td { border: 1.2px solid #000; padding: 3mm 3mm; text-align: left; vertical-align: top; }
+th, td { border: 1.2px solid #000; padding: 2mm 2mm; text-align: left; vertical-align: top; }
 th { background: #e8eef6; }
 blockquote { border-left: 3px solid #888; margin: 3mm 0; padding: 1mm 4mm; color: #111; }
 hr { border: none; border-top: 1px dashed #888; margin: 6mm 0; }
@@ -106,6 +106,7 @@ def pandoc_html(md_text, base_dir):
     proc = subprocess.run(["pandoc", "-f", "markdown", "-t", "html5", "--wrap=none"],
                           input=md_text.encode("utf-8"), capture_output=True, check=True)
     body = proc.stdout.decode("utf-8")
+    body = re.sub(r'<hr\s*/?>', '', body)  # horizontal rules cause blank pages when they fall at a page end
     body = re.sub(r'<img src="([^"]+)"',
                   lambda m: f'<img src="file://{os.path.normpath(os.path.join(base_dir, m.group(1)))}"',
                   body)
