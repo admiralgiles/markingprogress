@@ -1,0 +1,5 @@
+# Patrol names used across the whole pack.
+# Change the text after the equals sign, then run: python3 build.py
+PATROL_A=Patrol A
+PATROL_B=Patrol B
+PATROL_C=Patrol C
