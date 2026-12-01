@@ -58,15 +58,15 @@ def aircraft_components():
     parts = [
         numbered(1, 560, 150, 560, 292),   # fuselage
         numbered(2, 1000, 120, 1020, 325),  # cockpit
-        numbered(3, 760, 700, 600, 490),    # wing
-        numbered(4, 330, 700, 520, 548),    # engine
+        numbered(3, 760, 700, 620, 480),    # wing
+        numbered(4, 440, 690, 500, 548),    # engine
         numbered(5, 420, 130, 262, 225),    # vertical tail (fin)
         numbered(6, 250, 540, 170, 410),    # horizontal tail
         numbered(7, 860, 700, 820, 585),    # landing gear
-        numbered(8, 250, 790, 455, 575),    # aileron
+        numbered(8, 280, 740, 455, 575),    # aileron
         numbered(9, 60, 560, 70, 446),      # elevator
         numbered(10, 110, 110, 198, 200),   # rudder
-        numbered(11, 520, 780, 585, 468),   # flaps
+        numbered(11, 760, 470, 600, 452),   # flaps
     ]
     body = HEAD.format(w=1200, h=850) + airframe() + ''.join(parts)
     body += ('<text x="40" y="830" font-size="22" fill="#000">'
